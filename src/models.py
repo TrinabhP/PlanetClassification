@@ -1,4 +1,6 @@
 import torch.nn as nn
+import torch.nn.functional as F
+import torchvision
 
 
 def conv_block(cin, cout):
@@ -19,3 +21,16 @@ class SmallCNN(nn.Module):
 
     def forward(self, x):
         return self.head(self.features(x))
+
+
+class FineTuneResNet18(nn.Module):
+    """ImageNet-pretrained ResNet-18, all weights trainable, new 10-class head."""
+    def __init__(self, n_classes=10, size=128):
+        super().__init__()
+        self.size = size
+        self.net = torchvision.models.resnet18(weights=torchvision.models.ResNet18_Weights.IMAGENET1K_V1)
+        self.net.fc = nn.Linear(self.net.fc.in_features, n_classes)
+
+    def forward(self, x):
+        x = F.interpolate(x, size=(self.size, self.size), mode="bilinear", align_corners=False)
+        return self.net(x)
