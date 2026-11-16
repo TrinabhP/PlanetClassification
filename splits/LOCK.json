@@ -1,0 +1,21 @@
+{
+  "splits_sha256": "4ea4293eccc93ce36e0ddf0cc2502bf3ac10e66ed22a45b3c0ef1d461e836df9",
+  "budgets_sha256": "bc35de712e9a221663edf318e55b20fafed962c88d39315e56c95dfaca52f9a4",
+  "split_seed": 42,
+  "budget_seeds": [
+    0,
+    1,
+    2
+  ],
+  "fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "dataset": "EuroSAT RGB (Helber et al.)",
+  "source": "torchvision.datasets.EuroSAT",
+  "license": "MIT",
+  "accessed": "2026-11-16",
+  "torchvision": "0.29.2",
+  "rule": "Test rows are not loaded until the Week 4 freeze."
+}
