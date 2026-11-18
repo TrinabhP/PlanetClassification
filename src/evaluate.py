@@ -77,14 +77,16 @@ def stress_eval(df, device, budgets=("10", "all"), seeds=(0, 1, 2)):
         t = time.time()
         x = clean if fn is None else fn(clean)
         H, E = hist_from_images(x), embed_images(dino, x, device)
-        for (name, budget, seed), (m, mean, std) in nets.items():
-            pred = predict_nn(m, x, mean, std, device)
+        for (name, budget, seed), m in feat_models.items():
+            pred = m.predict(H if name == "hist_lr" else E)
             if corruption == "clean":
                 clean_preds[(name, budget, seed)] = pred
             rows.append({"model": name, "budget": budget, "seed": seed, "corruption": corruption,
                          "level": level, "macro_f1": f1_score(y, pred, average="macro")})
         for (name, budget, seed), (m, mean, std) in nets.items():
             pred = predict_nn(m, x, mean, std, device)
+            if corruption == "clean":
+                clean_preds[(name, budget, seed)] = pred
             rows.append({"model": name, "budget": budget, "seed": seed, "corruption": corruption,
                          "level": level, "macro_f1": f1_score(y, pred, average="macro")})
         print(f"{corruption:>8} level {level} done in {time.time() - t:.0f}s", flush=True)
