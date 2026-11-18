@@ -1,0 +1,13 @@
+id,source,pair,path
+0,ResNet-18 fine-tuned (all/class),AnnualCrop → PermanentCrop,eurosat/2750/AnnualCrop/AnnualCrop_2467.jpg
+1,ResNet-18 fine-tuned (all/class),AnnualCrop → PermanentCrop,eurosat/2750/AnnualCrop/AnnualCrop_722.jpg
+2,ResNet-18 fine-tuned (all/class),PermanentCrop → HerbaceousVegetation,eurosat/2750/PermanentCrop/PermanentCrop_62.jpg
+3,ResNet-18 fine-tuned (all/class),PermanentCrop → HerbaceousVegetation,eurosat/2750/PermanentCrop/PermanentCrop_2110.jpg
+4,ResNet-18 fine-tuned (all/class),Pasture → HerbaceousVegetation,eurosat/2750/Pasture/Pasture_1543.jpg
+5,ResNet-18 fine-tuned (all/class),Pasture → HerbaceousVegetation,eurosat/2750/Pasture/Pasture_1320.jpg
+6,DINOv2 + linear probe (10/class),River → Highway,eurosat/2750/River/River_29.jpg
+7,DINOv2 + linear probe (10/class),River → Highway,eurosat/2750/River/River_2091.jpg
+8,DINOv2 + linear probe (10/class),River → Pasture,eurosat/2750/River/River_2340.jpg
+9,DINOv2 + linear probe (10/class),River → Pasture,eurosat/2750/River/River_575.jpg
+10,DINOv2 + linear probe (10/class),Residential → Industrial,eurosat/2750/Residential/Residential_1586.jpg
+11,DINOv2 + linear probe (10/class),Residential → Industrial,eurosat/2750/Residential/Residential_2667.jpg
