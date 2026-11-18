@@ -26,6 +26,17 @@ def embed(model, paths, device, batch_size=128, size=224):
         out.append(model((x - mean) / std).cpu())
     return torch.cat(out).numpy()
 
+@torch.no_grad()
+def embed_images(model, imgs, device, batch_size=128, size=224):
+    """Same as embed(), but takes a float tensor (N, 3, H, W) in [0, 1], e.g. corrupted images."""
+    mean, std = IMAGENET_MEAN.to(device), IMAGENET_STD.to(device)
+    out = []
+    for i in range(0, len(imgs), batch_size):
+        x = imgs[i:i + batch_size].to(device)
+        x = F.interpolate(x, size=(size, size), mode="bicubic", align_corners=False).clamp(0, 1)
+        out.append(model((x - mean) / std).cpu())
+    return torch.cat(out).numpy()
+
 
 def cached_embeddings(model_name, split_name, paths, device):
     """Compute once, then load from disk. Refuses to load if the image list changed."""

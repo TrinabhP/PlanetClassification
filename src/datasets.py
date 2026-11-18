@@ -18,12 +18,14 @@ def channel_stats(paths):
 
 
 class EuroSATDataset(Dataset):
-    def __init__(self, df, mean, std, augment=False):
+    def __init__(self, df, mean, std, augment=False, corrupt=None):
         self.x = load_images(df.path)
         self.y = torch.tensor(df.label.values, dtype=torch.long)
         self.mean = torch.tensor(mean).view(3, 1, 1)
         self.std = torch.tensor(std).view(3, 1, 1)
         self.augment = augment
+        self.corrupt = corrupt
+
 
     def __len__(self):
         return len(self.y)
@@ -33,4 +35,7 @@ class EuroSATDataset(Dataset):
         if self.augment:                       # satellite images have no "up": flips are label-safe
             if torch.rand(1) < 0.5: x = x.flip(2)   # horizontal
             if torch.rand(1) < 0.5: x = x.flip(1)   # vertical
+
+        if self.corrupt is not None:
+            x = self.corrupt(x)
         return (x - self.mean) / self.std, self.y[i]
