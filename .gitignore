@@ -2,3 +2,6 @@
 data/
 .DS_Store
 .ipynb_checkpoints/
+models/
+results/reproduced/
+__pycache__/

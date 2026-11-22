@@ -21,8 +21,33 @@ EuroSAT (Sentinel-2 RGB, 27,000 patches, 10 land-use classes), Intro to AI ML Fi
 Mean macro-F1 across all 12 corrupted conditions (test): DINOv2 probe **0.773 / 0.844 / 0.873 / 0.872**,
 ResNet-18 fine-tuned 0.566 / 0.672 / 0.693 / 0.717.
 
-Single-run "all" entries for the histogram and probe are deterministic (logistic regression on fixed features),
-so repeated seeds would give identical results.
+The "all" entries for the histogram and probe use the full train split, so there is no subsample to vary;
+see Uncertainty below for a 3-seed check.
+
+### Uncertainty
+
+**3 seeds for the "all"-label points.** The histogram and DINOv2-probe "all" points were rerun on val with
+3 seeds (training rows shuffled with each seed, `LogisticRegression(random_state=seed)`). `random_state` has
+no effect on the lbfgs solver; only the row order matters, through floating-point summation order. The
+3 seeds agree closely: histogram 0.5651 ± 0.0003 (range 0.0005), probe 0.9509 ± 0.0007 (range 0.0013),
+an order of magnitude below the seed spread at the 10/50/200 budgets. Fitting in the original row order
+reproduces the committed val numbers exactly. See `results/all_labels_seed_check.csv`.
+
+**Test confidence intervals.** Test uncertainty is reported as paired bootstrap 95% CIs (1,000 resamples
+of the 4,050 test images, one shared set of resamples for all models), computed from the saved
+`results/FINAL_test_predictions.csv` with no new access to the test set (`python -m src.uncertainty`).
+Each resample averages macro-F1 over a cell's seeds (3, or 1 for the single-run "all" points).
+
+| Model | 10/class | 50/class | 200/class | all (~1,890/class) |
+|---|---|---|---|---|
+| Color histogram + logistic regression | 0.447 [0.436, 0.458] | 0.538 [0.526, 0.550] | 0.568 [0.555, 0.583] | 0.570 [0.556, 0.584] |
+| Small CNN (from scratch) | 0.720 [0.710, 0.730] | 0.869 [0.861, 0.877] | 0.932 [0.925, 0.938] | 0.955 [0.949, 0.961] |
+| DINOv2 ViT-S/14 + linear probe | 0.829 [0.819, 0.837] | 0.897 [0.889, 0.905] | 0.930 [0.924, 0.936] | 0.953 [0.947, 0.959] |
+| ResNet-18 fine-tuned (ImageNet init) | 0.857 [0.849, 0.865] | 0.939 [0.933, 0.944] | 0.967 [0.962, 0.971] | 0.984 [0.981, 0.987] |
+
+Paired differences (`results/FINAL_test_paired_diff.csv`): the probe trails ResNet-18 fine-tuning at every
+budget (−0.028 to −0.041, all CIs exclude 0). It beats the small CNN at 10/class (+0.108 [0.097, 0.120]) and
+50/class (+0.028 [0.019, 0.038]), and is indistinguishable from it at 200/class and all (−0.002 [−0.009, 0.005]).
 
 ## Quickstart
 
@@ -53,6 +78,7 @@ src/                 all reusable code
   evaluate.py        one evaluation function used for val and the frozen test run
   run_grid.py        train a model across all budgets x seeds, save checkpoints
   run_all.py         one-command reproduction
+  uncertainty.py     3-seed check of the "all" points (val) + bootstrap CIs from saved test predictions
   demo.py            backend for the Streamlit app
 app.py               Streamlit demo
 notebooks/           01 data audit · 02 baselines · 03 foundation models · 04 stress test, freeze, error gallery

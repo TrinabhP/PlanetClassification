@@ -1,0 +1,7 @@
+model,budget,seed,macro_f1
+hist_lr,all,0,0.56491110362351
+hist_lr,all,1,0.5654157898066182
+hist_lr,all,2,0.5650752252287246
+dinov2_linear_probe,all,0,0.9516321032224656
+dinov2_linear_probe,all,1,0.950348382079399
+dinov2_linear_probe,all,2,0.9505846178983945
