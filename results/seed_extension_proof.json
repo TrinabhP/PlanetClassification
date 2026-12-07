@@ -1,0 +1,42 @@
+{
+  "description": "budget='all' refits with LogisticRegression(random_state=seed), full train split, original row order; compared coef_, intercept_, scaler mean_/scale_ and val predictions with np.array_equal",
+  "identical": true,
+  "models": {
+    "hist_lr": {
+      "max_iter": 2000,
+      "n_iter": {
+        "0": 285,
+        "1": 285,
+        "2": 285
+      },
+      "coef_sha256": {
+        "0": "ba29e04d211e61f29c7e2995df45dafd2af0b9130b1e69f309bee3806205ee4e",
+        "1": "ba29e04d211e61f29c7e2995df45dafd2af0b9130b1e69f309bee3806205ee4e",
+        "2": "ba29e04d211e61f29c7e2995df45dafd2af0b9130b1e69f309bee3806205ee4e"
+      },
+      "val_macro_f1": {
+        "0": 0.5653843377831916,
+        "1": 0.5653843377831916,
+        "2": 0.5653843377831916
+      }
+    },
+    "dinov2_linear_probe": {
+      "max_iter": 3000,
+      "n_iter": {
+        "0": 101,
+        "1": 101,
+        "2": 101
+      },
+      "coef_sha256": {
+        "0": "d350136eb7dc0aab84c008103457ca37bca452cf0a1351a1679fe6367add622b",
+        "1": "d350136eb7dc0aab84c008103457ca37bca452cf0a1351a1679fe6367add622b",
+        "2": "d350136eb7dc0aab84c008103457ca37bca452cf0a1351a1679fe6367add622b"
+      },
+      "val_macro_f1": {
+        "0": 0.9502551996632776,
+        "1": 0.9502551996632776,
+        "2": 0.9502551996632776
+      }
+    }
+  }
+}

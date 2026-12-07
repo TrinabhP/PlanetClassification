@@ -55,10 +55,10 @@ def feature_models_val(device):
     rows = []
     for name, (Ftr, Fva, iters) in feats.items():
         for budget in ORDER:
-            for seed in ([0] if budget == "all" else [0, 1, 2]):
+            for seed in [0, 1, 2]:
                 sub = train if budget == "all" else get_train(seed, int(budget))
                 ii = [row_of[p] for p in sub.path]
-                m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=iters)).fit(Ftr[ii], sub.label.values)
+                m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=iters, random_state=seed)).fit(Ftr[ii], sub.label.values)
                 rows.append({"model": name, "budget": budget, "seed": seed,
                              "macro_f1": f1_score(val.label.values, m.predict(Fva), average="macro")})
     return pd.DataFrame(rows)

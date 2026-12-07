@@ -1,7 +1,8 @@
-"""Seed check for the deterministic "all"-label points, and bootstrap CIs on test:  python -m src.uncertainty
+"""Row-order check for the "all"-label points, and bootstrap CIs on test:  python -m src.uncertainty
 
 A. VAL: refit hist_lr and the DINOv2 probe on the full train split with seeds 0/1/2 (row order permuted,
-   LR random_state=seed) to show the single-run "all" points are deterministic.
+   LR random_state=seed) to measure how sensitive the "all" points are to training-row order. (The official
+   3 seeds keep the original row order and are bit-identical; see src/extend_seeds.py.)
 B. TEST: paired bootstrap 95% CIs (1,000 resamples of image indices, shared across models) computed only
    from the saved results/FINAL_test_predictions.csv. The test split itself is never loaded here.
 Writes only new files: all_labels_seed_check.csv, FINAL_test_bootstrap_ci.csv, FINAL_test_paired_diff.csv.

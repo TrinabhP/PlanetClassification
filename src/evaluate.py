@@ -53,13 +53,13 @@ def stress_eval(df, device, budgets=("10", "all"), seeds=(0, 1, 2)):
     row_of = {p: i for i, p in enumerate(train_all.path)}
     feat_models = {}
     for budget in budgets:
-        for seed in ([0] if budget == "all" else seeds):
+        for seed in seeds:
             sub = train_all if budget == "all" else get_train(seed, int(budget))
             ii = [row_of[p] for p in sub.path]
             feat_models[("hist_lr", budget, seed)] = make_pipeline(
-                StandardScaler(), LogisticRegression(max_iter=2000)).fit(H_tr[ii], sub.label.values)
+                StandardScaler(), LogisticRegression(max_iter=2000, random_state=seed)).fit(H_tr[ii], sub.label.values)
             feat_models[("dinov2_linear_probe", budget, seed)] = make_pipeline(
-                StandardScaler(), LogisticRegression(max_iter=3000)).fit(E_tr[ii], sub.label.values)
+                StandardScaler(), LogisticRegression(max_iter=3000, random_state=seed)).fit(E_tr[ii], sub.label.values)
 
     # --- Neural nets: load frozen checkpoints once
     nets = {}
